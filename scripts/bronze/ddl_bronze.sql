@@ -1,11 +1,7 @@
 /*
-===============================================================================
-Bronze Layer Table Definitions - POSTGRESQL VERSION
-ONLY table creation - no functions!
-===============================================================================
+Creating bronze  schema and tables
 */
 
--- Create schema if not exists
 CREATE SCHEMA IF NOT EXISTS bronze;
 
 -- Drop and Create CRM Customer Information Table
