@@ -1,6 +1,7 @@
 /*
 ===============================================================================
-Bronze Layer Data Loading Function - FIXED VERSION
+Bronze Layer Data Loading Function - POSTGRESQL VERSION
+ONLY function definition - no tables!
 ===============================================================================
 */
 
@@ -29,22 +30,22 @@ BEGIN
     COPY bronze.crm_sales_details FROM '/datasets/source_crm/sales_details.csv' WITH (FORMAT csv, HEADER true);
     RAISE NOTICE '   Loaded: % rows', (SELECT COUNT(*) FROM bronze.crm_sales_details);
 
-    -- Load ERP Location Data
+    -- Load ERP Location Data - UPPERCASE paths
     RAISE NOTICE '>> Loading bronze.erp_loc_a101...';
     TRUNCATE TABLE bronze.erp_loc_a101;
-    COPY bronze.erp_loc_a101 FROM '/datasets/source_erp/loc_a101.csv' WITH (FORMAT csv, HEADER true);
+    COPY bronze.erp_loc_a101 FROM '/datasets/source_erp/LOC_A101.csv' WITH (FORMAT csv, HEADER true);
     RAISE NOTICE '   Loaded: % rows', (SELECT COUNT(*) FROM bronze.erp_loc_a101);
 
-    -- Load ERP Customer Demographics
+    -- Load ERP Customer Demographics - UPPERCASE paths
     RAISE NOTICE '>> Loading bronze.erp_cust_az12...';
     TRUNCATE TABLE bronze.erp_cust_az12;
-    COPY bronze.erp_cust_az12 FROM '/datasets/source_erp/cust_az12.csv' WITH (FORMAT csv, HEADER true);
+    COPY bronze.erp_cust_az12 FROM '/datasets/source_erp/CUST_AZ12.csv' WITH (FORMAT csv, HEADER true);
     RAISE NOTICE '   Loaded: % rows', (SELECT COUNT(*) FROM bronze.erp_cust_az12);
 
-    -- Load ERP Product Categories
+    -- Load ERP Product Categories - UPPERCASE paths
     RAISE NOTICE '>> Loading bronze.erp_px_cat_g1v2...';
     TRUNCATE TABLE bronze.erp_px_cat_g1v2;
-    COPY bronze.erp_px_cat_g1v2 FROM '/datasets/source_erp/px_cat_g1v2.csv' WITH (FORMAT csv, HEADER true);
+    COPY bronze.erp_px_cat_g1v2 FROM '/datasets/source_erp/PX_CAT_G1V2.csv' WITH (FORMAT csv, HEADER true);
     RAISE NOTICE '   Loaded: % rows', (SELECT COUNT(*) FROM bronze.erp_px_cat_g1v2);
 
     RAISE NOTICE '================================================';

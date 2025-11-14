@@ -1,9 +1,11 @@
--- =============================================================================
--- BRONZE LAYER SETUP FOR POSTGRESQL
+/*
+===============================================================================
+Bronze Layer Table Definitions - POSTGRESQL VERSION
+ONLY table creation - no functions!
+===============================================================================
+*/
 
--- =============================================================================
-
--- First, make sure the bronze schema exists
+-- Create schema if not exists
 CREATE SCHEMA IF NOT EXISTS bronze;
 
 -- Drop and Create CRM Customer Information Table
